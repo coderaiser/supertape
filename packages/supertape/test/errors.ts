@@ -45,25 +45,35 @@ test.skip('hello', (t: Test) => {
 
 test.skip('hello', (t: Test) => {
     t.end();
-}, {checkAssertionsCount: false});
+}, {
+    checkAssertionsCount: false,
+});
 
 test.only('hello', (t: Test) => {
     t.end();
-}, {checkDuplicates: false});
+}, {
+    checkDuplicates: false,
+});
 
 test('hello', (t: Test) => {
     t.end();
-}, {checkScopes: false});
+}, {
+    checkScopes: false,
+});
 
 test.only('hello', (t: Test) => {
     t.end();
-// THROWS Type 'string' is not assignable to type 'number'
-}, {timeout: 'hello'});
+    // THROWS Type 'string' is not assignable to type 'number'
+}, {
+    timeout: 'hello',
+});
 
 test('hello', (t: Test) => {
     t.end();
-// THROWS Object literal may only specify known properties, and 'checkUnknown' does not exist in type 'TestOptions'
-}, {checkUnknown: true});
+    // THROWS Object literal may only specify known properties, and 'checkUnknown' does not exist in type 'TestOptions'
+}, {
+    checkUnknown: true,
+});
 
 // THROWS Expected 1 arguments, but got 0.
 extend();
@@ -108,6 +118,7 @@ const x: number = isOnlyTests();
 
 // THROWS Type 'boolean' is not assignable to type 'number'.
 const y: number = isSkipTests();
+
 //
 // THROWS Type 'boolean' is not assignable to type 'number'.
 const z: number = isFailTests();
