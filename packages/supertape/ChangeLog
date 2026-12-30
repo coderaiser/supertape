@@ -1,3 +1,13 @@
+2026.12.30, v13.6.3
+
+fix:
+- 99d35f6 formatter-progress-bar: console output breaks the bar
+
+feature:
+- 7b8ae70 supertape: glob v15.0.20
+- c178a19 supertape: eslint-plugin-putout v32.3.4
+- 9188a48 @supertape/loader-dom: happy-dom v21.0.4
+
 2026.09.27, v13.6.2
 
 fix:
