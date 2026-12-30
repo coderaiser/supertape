@@ -3,6 +3,7 @@ import {maybeOnce} from './maybe-once.js';
 
 test('supertape: maybe-once', (t) => {
     const {onceDisabled} = globalThis;
+    
     globalThis.onceDisabled = false;
     
     let i = 0;
