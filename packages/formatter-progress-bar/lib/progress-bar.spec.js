@@ -615,3 +615,27 @@ function updateEnv(env) {
         delete process.env[name];
     }
 }
+
+test('supertape: format: progress bar: TTY: restore console', (t) => {
+    const {log} = console;
+    const bar = {
+        stop: stub(),
+        terminal: {
+            isTTY: stub().returns(true),
+            stream: {},
+        },
+    };
+    
+    const {start, end} = progressBar.createFormatter(bar);
+    
+    start({
+        total: 1,
+    });
+    end({
+        count: 1,
+        passed: 1,
+    });
+    
+    t.equal(console.log, log);
+    t.end();
+});

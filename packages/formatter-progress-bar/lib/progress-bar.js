@@ -4,6 +4,9 @@ import cliProgress from 'cli-progress';
 import chalk from 'chalk';
 import {fullstore} from 'fullstore';
 import {isCI} from 'ci-info';
+import {keepBarLast} from './keep-bar-last.js';
+
+const noop = () => {};
 
 globalThis._isCI = isCI;
 
@@ -33,10 +36,12 @@ export function createFormatter(bar) {
     const out = createOutput();
     const store = fullstore();
     const barStore = fullstore(bar);
+    const restoreStore = fullstore(noop);
     
     return {
         start: start({
             barStore,
+            restoreStore,
             out,
         }),
         test: test({
@@ -54,12 +59,13 @@ export function createFormatter(bar) {
         }),
         end: end({
             barStore,
+            restoreStore,
             out,
         }),
     };
 }
 
-export const start = ({barStore, out}) => ({total}) => {
+export const start = ({barStore, restoreStore, out}) => ({total}) => {
     out('TAP version 13');
     
     const color = SUPERTAPE_PROGRESS_BAR_COLOR || YELLOW;
@@ -70,6 +76,12 @@ export const start = ({barStore, out}) => ({total}) => {
     });
     
     barStore(bar);
+    
+    if (bar.terminal?.isTTY())
+        restoreStore(keepBarLast({
+            bar,
+            stream: bar.terminal.stream,
+        }));
 };
 
 export const test = ({store}) => ({test}) => {
@@ -117,8 +129,9 @@ export const comment = ({out}) => ({message}) => {
     out(`# ${message}`);
 };
 
-export const end = ({barStore, out}) => ({count, passed, failed, skipped}) => {
+export const end = ({barStore, restoreStore, out}) => ({count, passed, failed, skipped}) => {
     barStore().stop();
+    restoreStore()();
     
     out('');
     
