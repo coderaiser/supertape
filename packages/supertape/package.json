@@ -81,7 +81,7 @@
     "check-dts": "^1.0.0",
     "currify": "^4.0.0",
     "eslint": "^10.0.2",
-    "eslint-plugin-putout": "^31.0.1",
+    "eslint-plugin-putout": "^32.3.4",
     "find-up": "^8.0.0",
     "madrun": "^13.0.0",
     "montag": "^2.0.1",
