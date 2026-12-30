@@ -1,4 +1,3 @@
-import {fileURLToPath} from 'node:url';
 import process from 'node:process';
 import {join, dirname} from 'node:path';
 import {Transform} from 'node:stream';
@@ -27,8 +26,7 @@ import info from '../package.json' with {
 
 const {version} = info;
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const {assign} = Object;
 
 test('supertape: cli: -r', async (t) => {

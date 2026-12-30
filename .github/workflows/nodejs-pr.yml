@@ -32,6 +32,8 @@ jobs:
         run: madrun --init
       - name: Bootstrap
         run: redrun bootstrap
+      - name: Lint AI
+        uses: coderaiser/ningen@v1
       - name: Lint
         run: redrun lint
       - name: Typos
